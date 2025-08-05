@@ -230,6 +230,25 @@ export class SlackMessageRepository {
     };
   }
 
+  async getAllMessages(): Promise<SlackMessageWithId[]> {
+    const query = `
+      SELECT * FROM slack_messages 
+      ORDER BY created_at_ms DESC
+    `;
+
+    const result = await this.client.query(query);
+    return result.rows.map((row) => this.mapRowToMessage(row));
+  }
+
+  async deleteAllMessages(): Promise<number> {
+    const query = `
+      DELETE FROM slack_messages
+    `;
+
+    const result = await this.client.query(query);
+    return result.rowCount ?? 0;
+  }
+
   private mapRowToMessage(row: any): SlackMessageWithId {
     return {
       id: row.id,

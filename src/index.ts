@@ -132,6 +132,24 @@ export class SlackKnowledgeBase {
     return await this.repository.getMessageStats();
   }
 
+  async getAllMessages(): Promise<SlackMessageWithId[]> {
+    if (!this.repository) {
+      throw new Error(
+        "Knowledge base not initialized. Call initialize() first."
+      );
+    }
+    return await this.repository.getAllMessages();
+  }
+
+  async deleteAllMessages(): Promise<number> {
+    if (!this.repository) {
+      throw new Error(
+        "Knowledge base not initialized. Call initialize() first."
+      );
+    }
+    return await this.repository.deleteAllMessages();
+  }
+
   // Bulk operations
   async loadExistingData(messages: SlackMessageInput[]): Promise<void> {
     if (!this.repository) {
